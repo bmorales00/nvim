@@ -18,10 +18,6 @@ mapkey("<C-h>", "wincmd h", "t", { desc = "Navigate left" })
 mapkey("<C-j>", "wincmd j", "t", { desc = "Navigate down" })
 mapkey("<C-k>", "wincmd k", "t", { desc = "Navigate up" })
 mapkey("<C-l>", "wincmd l", "t", { desc = "Navigate right" })
-mapkey("<C-h>", "TmuxNavigateLeft", "n", { desc = "Navigate left across Tmux" })
-mapkey("<C-j>", "TmuxNavigateDown", "n", { desc = "Navigate down across Tmux" })
-mapkey("<C-k>", "TmuxNavigateUp", "n", { desc = "Navigate up across Tmux" })
-mapkey("<C-l>", "TmuxNavigateRight", "n", { desc = "Navigate right across Tmux" })
 
 -- Window Management
 mapkey("<leader>sv", "vsplit", "n", { desc = "Vertical split" })
@@ -63,9 +59,18 @@ else
 	api.nvim_set_keymap("v", "<C-/>", "gc", { noremap = false, desc = "Toggle comment selection" })
 end
 
--- DAP (Debugger Adapter Protocol)
-mapkey("<leader>db", "DapToggleBreakpoint", "n", { desc = "Toggle breakpoint" })
-mapkey("<F5>", "DapContinue", "n", { desc = "Continue debugging" })
-mapkey("<F6>", "DapStepOver", "n", { desc = "Step over" })
-mapkey("<F7>", "DapStepInto", "n", { desc = "Step into" })
-mapkey("<F8>", "DapStepOut", "n", { desc = "Step out" })
+-- Rex Pane Focus Handoff using keybind ctrl + h,j,k,l
+if vim.env.REX_BLOCK then
+	local directions = { h = "left", j = "down", k = "up", l = "right" }
+
+	for key, direction in pairs(directions) do
+		vim.keymap.set("n", "<C-" .. key .. ">", function()
+			local before = vim.api.nvim_get_current_win()
+			vim.cmd.wincmd(key)
+
+			if vim.api.nvim_get_current_win() == before then
+				vim.system({ "rex", "--autostart=false", "focus", direction })
+			end
+		end, { desc = "Focus Pane" .. direction })
+	end
+end
