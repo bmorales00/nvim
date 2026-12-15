@@ -56,6 +56,8 @@ return {
 					{ mode = "n", keys = "<Leader>b", desc = "+Buffers" },
 					{ mode = "n", keys = "<Leader>g", desc = "+LSP" },
 					{ mode = "n", keys = "<Leader>h", desc = "+Harpoon" },
+					{ mode = "n", keys = "<Leader>m", desc = "+Markdown" },
+					{ mode = "n", keys = "<Leader>ma", desc = "+Align table" },
 					{ mode = "n", keys = "<Leader>n", desc = "+Diagnostics" },
 					{ mode = "n", keys = "<Leader>o", desc = "+Organize" },
 					{ mode = "n", keys = "<Leader>s", desc = "+Splits" },
