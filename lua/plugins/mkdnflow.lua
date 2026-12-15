@@ -7,14 +7,6 @@ return {
 			completion = false, -- marksman LSP already provides link completion
 		},
 
-		-- Resolve links from the project root (same root marker as marksman);
-		-- fall back to the current file's directory outside a git repo
-		path_resolution = {
-			primary = "root",
-			fallback = "current",
-			root_marker = ".git",
-		},
-
 		links = {
 			-- `[My Note]` -> `my-note.md` (default would prefix the date)
 			transform_on_create = function(text)
