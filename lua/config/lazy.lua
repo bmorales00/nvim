@@ -41,7 +41,8 @@ require("lazy").setup({
 				"tarPlugin",
 				"tohtml",
 				"tutor",
-				"zipPlugin",
+				"zip",
+				"dir", -- built-in directory browser (0.13); Oil handles directories
 			},
 		},
 	},

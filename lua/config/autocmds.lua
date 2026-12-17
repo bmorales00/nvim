@@ -63,13 +63,13 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 	end,
 })
 
--- Highlights text with Yank
+-- Highlights text on Yank and Put
 local highlight_yank_group = vim.api.nvim_create_augroup("HighlightYankGroup", {})
-vim.api.nvim_create_autocmd("TextYankPost", {
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
 	group = highlight_yank_group,
 	pattern = "*",
 	callback = function()
-		vim.hl.on_yank({
+		vim.hl.hl_op({
 			higroup = "IncSearch",
 			timeout = 200,
 		})

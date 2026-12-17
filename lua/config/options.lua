@@ -54,7 +54,7 @@ opt.ttimeoutlen = 0 -- No wait for key code sequences and instantly performs act
 -- Behaviour
 opt.hidden = true -- Allows for buffers that are unsaved to be hidden such as moving between buffers
 opt.errorbells = false -- Diables the terminal bell/beep
-opt.undodir = vim.fn.expand("~/.vim/undodir") -- Tells nvim where to save undo (.un~) files
+opt.undodir = "~/.vim/undodir" -- Tells nvim where to save undo (.un~) files
 opt.backspace = "indent,eol,start" -- Specifies what backspace should do in insert mode
 opt.splitright = true -- Allows for vertical split
 opt.splitbelow = true -- Allows for horizontal split

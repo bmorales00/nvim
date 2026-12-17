@@ -3,12 +3,12 @@ local ok, ui2 = pcall(require, "vim._core.ui2")
 if ok then
 	ui2.enable({
 		msg = {
-			-- Everything not listed below (echo, errors, warnings, progress, print, ...) goes here
-			target = "msg",
 			-- Per-kind overrides, see :h ui-messages for the full list of kinds
 			targets = {
+				-- Everything not listed below (echo, errors, warnings, print, ...) goes here
+				default = "msg",
 				confirm = "cmd",
-				completion = "cmd",
+				progress = "cmd", -- was "completion"; also catches LSP + slow :write progress
 
 				-- Output you want to read or scroll: keep it in the pager instead of timing out
 				list_cmd = "pager", -- :ls, :set, :map, ...
@@ -30,8 +30,8 @@ if ok then
 	if ui2.msg and ui2.msg.set_pos and not ui2._msg_top_right_wrapped then
 		local original_set_pos = ui2.msg.set_pos
 
-		ui2.msg.set_pos = function(target)
-			original_set_pos(target)
+		ui2.msg.set_pos = function(target, ...)
+			original_set_pos(target, ...)
 
 			if target == nil or target == "msg" then
 				local win = ui2.wins.msg
