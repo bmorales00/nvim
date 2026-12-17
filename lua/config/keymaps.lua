@@ -14,6 +14,12 @@ mapkey("<C-S-h>", "wincmd h", "n", { desc = "Navigate left" })
 mapkey("<C-S-j>", "wincmd j", "n", { desc = "Navigate down" })
 mapkey("<C-S-k>", "wincmd k", "n", { desc = "Navigate up" })
 mapkey("<C-S-l>", "wincmd l", "n", { desc = "Navigate right" })
+
+-- Same keys from inside a terminal
+mapkey("<C-S-h>", "wincmd h", "t", { desc = "Navigate left" })
+mapkey("<C-S-j>", "wincmd j", "t", { desc = "Navigate down" })
+mapkey("<C-S-k>", "wincmd k", "t", { desc = "Navigate up" })
+mapkey("<C-S-l>", "wincmd l", "t", { desc = "Navigate right" })
 -- mapkey("<C-h>", "wincmd h", "n", { desc = "Navigate left" })
 -- mapkey("<C-j>", "wincmd j", "t", { desc = "Navigate down" })
 -- mapkey("<C-k>", "wincmd k", "t", { desc = "Navigate up" })

@@ -3,6 +3,7 @@ local vim_modes = { -- Table for vim modes
 	n = "n",
 	i = "i",
 	v = "v",
+	t = "t",
 }
 
 local default_opts = { -- Default options for keymaps
