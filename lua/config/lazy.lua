@@ -24,6 +24,7 @@ require("config.options")
 require("config.keymaps")
 require("config.autocmds")
 require("config.ui2")
+require("config.mddog")
 
 local plugins = "plugins"
 
