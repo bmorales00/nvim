@@ -20,10 +20,6 @@ mapkey("<C-S-h>", "wincmd h", "t", { desc = "Navigate left" })
 mapkey("<C-S-j>", "wincmd j", "t", { desc = "Navigate down" })
 mapkey("<C-S-k>", "wincmd k", "t", { desc = "Navigate up" })
 mapkey("<C-S-l>", "wincmd l", "t", { desc = "Navigate right" })
--- mapkey("<C-h>", "wincmd h", "n", { desc = "Navigate left" })
--- mapkey("<C-j>", "wincmd j", "t", { desc = "Navigate down" })
--- mapkey("<C-k>", "wincmd k", "t", { desc = "Navigate up" })
--- mapkey("<C-l>", "wincmd l", "t", { desc = "Navigate right" })
 
 -- Window Management
 mapkey("<leader>sv", "vsplit", "n", { desc = "Vertical split" })
